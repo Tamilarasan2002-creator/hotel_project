@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen bg-neutral-900 text-white font-sans">
+    
+    <!-- HERO SECTION -->
+    <div class="relative w-full h-[60vh] lg:h-[70vh] flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Parallax-like effect -->
+        <div class="absolute inset-0 z-0">  
+            <img src="{% static 'images/hydr_briyani.jpg' %}" 
+                 alt="Delicious Briyani" 
+                 class="w-full h-full object-cover opacity-80 scale-105 hover:scale-110 transition-transform duration-1000 ease-in-out">
+            <div class="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/60 to-transparent"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto space-y-6 mt-16">
+            <h1 class="text-5xl md:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-yellow-400 to-orange-500 drop-shadow-lg tracking-tight font-['Crafty_Girls']">
+                Taste the Tradition
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-200 font-light max-w-2xl mx-auto leading-relaxed">
+                Aromatic basmati rice, tender meat, and a symphony of authentic spices. Experience the royal flavor of our signature Briyani.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-4">
+                <button class="px-8 py-3 rounded-full bg-yellow-500 hover:bg-yellow-400 text-black font-bold text-lg shadow-[0_0_20px_rgba(234,179,8,0.5)] hover:shadow-[0_0_30px_rgba(234,179,8,0.8)] transition-all duration-300 transform hover:-translate-y-1">
+                    Order Now
+                </button>
+                <button class="px-8 py-3 rounded-full border border-white/30 backdrop-blur-md hover:bg-white/10 text-white font-semibold text-lg transition-all duration-300">
+                    View Menu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DYNAMIC BRIYANI LIST -->
+    {% for briyani in briyani_list %}
+    <div class="container mx-auto px-4 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Floating Image Card -->
+            <div class="relative group perspective-1000 {% if forloop.counter|divisibleby:2 %}md:order-2{% endif %}">
+                <div class="absolute inset-0 bg-yellow-500 rounded-3xl blur-3xl opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
+                <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl transform transition-transform duration-500 hover:rotate-y-6 hover:rotate-x-6">
+                    {% if briyani.image %}
+                    <img src="{{ briyani.image.url }}" alt="{{ briyani.name }}" class="w-full h-auto object-cover md:h-[500px]">
+                    {% else %}
+                    <div class="w-full h-[500px] bg-neutral-800 flex items-center justify-center text-gray-500">No Image</div>
+                    {% endif %}
+                    
+                    <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/90 to-transparent">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">{{ briyani.name }}</h3>
+                                <div class="flex items-center gap-1 text-yellow-400 mt-1">
+                                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                                    <span class="text-xs text-gray-400 ml-2">(1.2k Reviews)</span>
+                                </div>
+                            </div>
+                            <span class="text-3xl font-bold text-yellow-400">${{ briyani.price }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details Section -->
+            <div class="space-y-8 {% if forloop.counter|divisibleby:2 %}md:order-1{% endif %}">
+                <div class="space-y-4">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white border-l-4 border-yellow-500 pl-4">
+                        {{ briyani.name }}
+                    </h2>
+                    <p class="text-gray-400 text-lg leading-relaxed">
+                        {{ briyani.description }}
+                    </p>
+                </div>
+
+                <!-- Features Grid (Static Selling Points for now) -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="text-3xl mb-2">🔥</div>
+                        <h4 class="font-bold text-white mb-1">Slow Cooked</h4>
+                        <p class="text-sm text-gray-400">Perfected dum style.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="text-3xl mb-2">🍗</div>
+                        <h4 class="font-bold text-white mb-1">Fresh Meat</h4>
+                        <p class="text-sm text-gray-400">100% Halal cut.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="text-3xl mb-2">🌿</div>
+                        <h4 class="font-bold text-white mb-1">Secret Spices</h4>
+                        <p class="text-sm text-gray-400">Authentic blend.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="text-3xl mb-2">🍛</div>
+                        <h4 class="font-bold text-white mb-1">Generous Portion</h4>
+                        <p class="text-sm text-gray-400">Satisfying quantity.</p>
+                    </div>
+                </div>
+
+                <button class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 text-white font-bold shadow-lg hover:shadow-orange-500/30 transform hover:scale-[1.02] transition-all">
+                    Add to Cart &mdash; ${{ briyani.price }}
+                </button>
+            </div>
+            
+        </div>
+    </div>
+    {% empty %}
+    <div class="text-center py-20">
+        <h2 class="text-3xl font-bold text-gray-500">No Briyani items found. Please add them in Admin panel.</h2>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    /* Custom simple rotate utilities for the card effect if not in tailwind config */
+    .perspective-1000 {
+        perspective: 1000px;
+    }
+    .hover\:rotate-y-6:hover {
+        transform: rotateY(5deg);
+    }
+    .hover\:rotate-x-6:hover {
+        transform: rotateX(5deg);
+    }
+</style>
+{% endblock %}

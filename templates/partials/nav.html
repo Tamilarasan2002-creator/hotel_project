@@ -1,0 +1,32 @@
+{% load static %}
+
+<nav class="absolute top-0 left-0 w-full z-50">
+    <div class="w-full flex justify-between items-center px-4 sm:px-8 py-4">
+
+        <!-- LOGO -->
+        <div class="flex items-center gap-2">
+            <img src="{% static 'images/logo.svg' %}" alt="Logo" class="w-10 h-10">
+            <span class="text-white font-bold text-lg">Tamil</span>
+        </div>
+
+        <!-- MENU -->
+        <ul class="flex gap-4 sm:gap-6 text-sm sm:text-base text-white">
+            <li>
+                <a href="{% url 'home' %}" class="hover:text-yellow-400 transition">
+                    Home
+                </a>
+            </li>
+            <li>
+                <a href="#" class="hover:text-yellow-400 transition">
+                    About
+                </a>
+            </li>
+            <li>
+                <a href="#" class="hover:text-yellow-400 transition">
+                    Contact
+                </a>
+            </li>
+        </ul>
+
+    </div>
+</nav>

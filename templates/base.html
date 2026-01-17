@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crafty+Girls&display=swap" rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Optimize Animation Performance */
+  #page {
+     will-change: transform;
+     transform: translateZ(0); /* Hardware Acceleration */
+     backface-visibility: hidden;
+  }
+</style>
+
+
+</head>
+
+<body class="bg-black overflow-x-hidden">
+
+    <!-- 🔔 DJANGO NOTIFICATIONS -->
+    {% if messages %}
+    <div class="fixed top-20 right-6 z-[100] space-y-3">
+        {% for message in messages %}
+        <div
+            class="notification px-6 py-3 rounded-full shadow-2xl text-white text-sm font-bold
+                   backdrop-blur-md border border-white/20
+            {% if message.tags == 'success' %}
+                bg-green-600/90 success
+            {% elif message.tags == 'error' %}
+                bg-red-600/90
+            {% endif %}
+            ">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- 🔒 PAGE WRAPPER (IMPORTANT) -->
+    <div id="page" class="relative">
+
+        <!-- NAVBAR -->
+        {% include 'partials/nav.html' %}
+
+        <!-- PAGE CONTENT -->
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+    <!-- 🎉 SUCCESS ANIMATION (SMOOTH SHAKE + CONFETTI) -->
+    <script>
+        if (document.querySelector(".notification.success")) {
+
+            /* 🌊 SMOOTH PAGE SHAKE */
+            // Using a smaller shake distance and proper easing
+            gsap.fromTo(
+                "#page",
+                { x: -3 },
+                {
+                    x: 3,
+                    duration: 0.1,  // Faster, snappier shake
+                    repeat: 5,
+                    yoyo: true,
+                    ease: "sine.inOut",
+                    onComplete: () => {
+                        gsap.to("#page", {
+                            x: 0,
+                            duration: 0.2,
+                            ease: "power2.out"
+                        });
+                    }
+                }
+            );
+
+            /* 🎉 CONFETTI BLAST (Optimized) */
+            confetti({
+                particleCount: 100, // Reduced from 160
+                spread: 100,
+                origin: { y: 0.6 },
+                colors: ["#FFD700", "#FF5733", "#33FF57", "#33C1FF", "#FF33A8", "#A833FF"],
+                disableForReducedMotion: true
+            });
+
+            /* 🌈 FLOATING CONFETTI (LEFT + RIGHT) */
+            let end = Date.now() + 2500; // Reduced duration slightly
+
+            (function frame() {
+                confetti({
+                    particleCount: 3, // Reduced from 5
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+
+                confetti({
+                    particleCount: 3, // Reduced from 5
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            })();
+        }
+    </script>
+
+    <!-- ⏳ AUTO HIDE MESSAGE -->
+    <script>
+        setTimeout(() => {
+            document.querySelectorAll(".notification").forEach(el => {
+                // Fade out before hiding
+                gsap.to(el, {
+                    opacity: 0,
+                    y: -10,
+                    duration: 0.5,
+                    onComplete: () => { el.style.display = "none"; }
+                });
+            });
+        }, 3500);
+    </script>
+
+    
+
+
+
+
+
+</body>
+</html>
